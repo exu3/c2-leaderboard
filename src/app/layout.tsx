@@ -3,13 +3,17 @@ import { GYM_NAME } from "@/lib/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${GYM_NAME} Holiday Challenge`,
+  title: `${GYM_NAME} C2 Holiday Challenge`,
   description: `${GYM_NAME} leaderboard for the Concept2 Holiday Challenge`,
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body>
