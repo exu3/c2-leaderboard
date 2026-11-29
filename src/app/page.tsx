@@ -30,7 +30,7 @@ export default async function Home({
         <div>
           <h1>{GYM_NAME} C2 Holiday Challenge</h1>
           <div className="sub">
-            {fmtDate(CHALLENGE_START)} – {fmtDate(CHALLENGE_END)} · RowErg,
+            From {fmtDate(CHALLENGE_START)} to {fmtDate(CHALLENGE_END)}, RowErg,
             SkiErg &amp; BikeErg (bike meters count as half)
           </div>
         </div>
