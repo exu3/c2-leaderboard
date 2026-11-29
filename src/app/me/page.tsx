@@ -4,6 +4,7 @@ import { sql, type Member } from "@/lib/db";
 import { DISPLAY_FORMATS, displayName, fmtMeters, fmtUsd } from "@/lib/format";
 import { getLeaderboard } from "@/lib/leaderboard";
 import { getSessionMemberId } from "@/lib/session";
+import LocalTime from "../LocalTime";
 import { deleteMe, saveSettings, syncNow } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -32,9 +33,11 @@ export default async function MePage({
         <div>
           <h1>{displayName(m.first_name, m.last_name, "full")}</h1>
           <div className="sub">
-            {m.last_synced_at
-              ? `Last synced ${new Date(m.last_synced_at).toLocaleString("en-US")}`
-              : "Not synced yet"}
+            {m.last_synced_at ? (
+              <>Last synced <LocalTime iso={new Date(m.last_synced_at).toISOString()} /></>
+            ) : (
+              "Not synced yet"
+            )}
           </div>
         </div>
         <Link className="btn secondary" href="/">
