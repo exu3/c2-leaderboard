@@ -34,7 +34,10 @@ export default async function MePage({
           <h1>{displayName(m.first_name, m.last_name, "full")}</h1>
           <div className="sub">
             {m.last_synced_at ? (
-              <>Last synced <LocalTime iso={new Date(m.last_synced_at).toISOString()} /></>
+              <>
+                Last synced{" "}
+                <LocalTime iso={new Date(m.last_synced_at).toISOString()} />
+              </>
             ) : (
               "Not synced yet"
             )}
@@ -48,12 +51,11 @@ export default async function MePage({
       {sp.welcome && (
         <div className="card notice">
           <strong>You&apos;re on the board!</strong> Pick how your name appears
-          below. And make sure you&apos;ve chosen a charity on the front page of
-          your{" "}
+          below. And make sure to choose a charity on the front page of your{" "}
           <a href="https://log.concept2.com" target="_blank" rel="noreferrer">
             Concept2 Logbook
           </a>
-          , or your meters won&apos;t count toward donations.
+          so your meters count towards fundraising.
         </div>
       )}
       {sp.saved && <div className="card notice">Settings saved.</div>}
@@ -105,7 +107,7 @@ export default async function MePage({
               name="is_kid_adaptive"
               defaultChecked={m.is_kid_adaptive}
             />
-            I am an adaptive athlete or a Kid. (donations start at 50k)
+            I am an adaptive athlete or a kid. (donations start at 50k)
           </label>
           <label className="opt">
             <input type="checkbox" name="hidden" defaultChecked={m.hidden} />

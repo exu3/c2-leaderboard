@@ -9,10 +9,21 @@ import { syncMember } from "@/lib/sync";
  */
 export async function POST(req: NextRequest) {
   if (!process.env.WEBHOOK_SECRET || req.nextUrl.searchParams.get("secret") !== process.env.WEBHOOK_SECRET) {
+    console.warn(
+      `[webhook] rejected: ${req.nextUrl.searchParams.has("secret") ? "wrong secret" : "no secret in URL"}`,
+    );
     return new Response("unauthorized", { status: 401 });
   }
-  const body = await req.json().catch(() => null);
-  const data = body?.data;
+  const raw = await req.text();
+  let body: any = null;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    console.warn(`[webhook] body is not JSON (content-type ${req.headers.get("content-type")}): ${raw.slice(0, 300)}`);
+  }
+  // Docs show { data: { type, result } }; accept an unwrapped payload too.
+  const data = body?.data ?? body;
+  console.log(`[webhook] received ${data?.type ?? "unknown type"}`, raw.slice(0, 300));
 
   let memberId: string | number | undefined;
   if (data?.type === "result-deleted") {
@@ -26,7 +37,11 @@ export async function POST(req: NextRequest) {
 
   if (memberId) {
     const id = memberId;
-    after(() => syncMember(id).then(() => undefined));
+    after(() =>
+      syncMember(id).then((r) => console.log(`[webhook] synced member ${id}:`, JSON.stringify(r))),
+    );
+  } else {
+    console.warn("[webhook] no member found in payload; nothing synced");
   }
   return Response.json({ ok: true });
 }

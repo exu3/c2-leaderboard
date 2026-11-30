@@ -3,6 +3,8 @@ import { CHALLENGE_END, CHALLENGE_START, GYM_NAME } from "@/lib/config";
 import { fmtMeters, fmtUsd } from "@/lib/format";
 import { getLeaderboard } from "@/lib/leaderboard";
 import { getSessionMemberId } from "@/lib/session";
+import { randomFlavor } from "@/lib/flavor";
+import Flavor from "./Flavor";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +30,8 @@ export default async function Home({
     <>
       <header className="top">
         <div>
-          <h1>{GYM_NAME} C2 Holiday Challenge</h1>
+          <h1>C2 Holiday Challenge: {GYM_NAME}</h1>
+          <Flavor initial={randomFlavor()} />
           <div className="sub">
             From {fmtDate(CHALLENGE_START)} to {fmtDate(CHALLENGE_END)}, RowErg,
             SkiErg &amp; BikeErg (bike meters count as half)
@@ -58,7 +61,7 @@ export default async function Home({
           <div className="l">gym meters</div>
         </div>
         <div className="stat">
-          <div className="v">{fmtUsd(totals.donation)}</div>
+          <div className="v raised">{fmtUsd(totals.donation)}</div>
           <div className="l">raised</div>
         </div>
         <div className="stat">
@@ -107,12 +110,11 @@ export default async function Home({
           How fundraising works: once you reach 100k (50k for kids and adaptive
           athletes), Concept2 donates $0.02/km for the first 100km and $0.04/km
           for every kilometer after. BikeErg meters count half. Your meters only
-          count if you&apos;ve picked a charity on the front page of your{" "}
+          count if you have picked a charity on the front page of your{" "}
           <a href="https://log.concept2.com" target="_blank" rel="noreferrer">
             Concept2 Logbook
           </a>
-          . Dollar amounts here are estimates. Concept2&apos;s logbook is the
-          official record.
+          . Dollar amounts here are estimates. See Logbook for official totals.
         </p>
         <p>
           For leaderboard issues or questions, contact me via email at ella dot
