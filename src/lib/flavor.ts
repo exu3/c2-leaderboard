@@ -9,7 +9,6 @@ export const FLAVOR_TEXT = [
   "Who needs a sleigh when you have a SkiErg?",
   "BikeErg meters: now half off!",
   "Hydrate or diedrate",
-  "Rest is part of the program. Allegedly.",
   "WOD you rather?",
   "As seen on a gym whiteboard",
   "Built during a rest interval",
@@ -19,9 +18,31 @@ export const FLAVOR_TEXT = [
   "Ho ho hold that pace",
   "Row, row, row your erg",
   "Three more minutes!",
-  "Technically a cardio PR",
   "The flywheel hungers",
   "Every meter counts. Some count half.",
+
+  // Sarge
+  "Sarge is watching your split",
+  "Sarge barked. You rowed faster.",
+
+  // erg
+  "Watts up?",
+  "EMOM: Every Meter On the Monitor",
+  "Partner WOD with the whole gym",
+
+  // EMOM
+  "EMOM: Every Minute, One More",
+  "EMOM: Every Mile? Oh, Meters.",
+
+  // AMRAP
+  "AMRAP: As Many Rows As Possible",
+  "AMRAP: As Many Reindeer As Possible",
+  "AMRAP: As Much Rest As Possible",
+  "AMRAP: Another Meter, Really? Another Pull?",
+
+  // FQ
+  "FQ: Form Questionable",
+  "FQ: Feeling Quite festive",
 ];
 
 export function randomFlavor() {
