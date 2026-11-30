@@ -31,11 +31,11 @@ export default async function Home({
       <header className="top">
         <div>
           <h1>C2 Holiday Challenge: {GYM_NAME}</h1>
-          <Flavor initial={randomFlavor()} />
           <div className="sub">
             From {fmtDate(CHALLENGE_START)} to {fmtDate(CHALLENGE_END)}, RowErg,
             SkiErg &amp; BikeErg (bike meters count as half)
           </div>
+          <Flavor initial={randomFlavor()} />
         </div>
         {meId ? (
           <Link className="btn secondary" href="/me">
