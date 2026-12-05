@@ -3,7 +3,7 @@ import { GYM_NAME } from "@/lib/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${GYM_NAME} C2 Holiday Challenge`,
+  title: `C2 Holiday Challenge unoffical leaderboard`,
   description: `${GYM_NAME} leaderboard for the Concept2 Holiday Challenge`,
 };
 
